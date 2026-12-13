@@ -1,0 +1,82 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#07111f">
+<title>RITIKA • Personal AI</title>
+<style>
+:root{--bg:#050b14;--panel:#0b1726;--line:#17334b;--cyan:#5ee7ff;--blue:#338dff;--muted:#91a9bc;--white:#eaf8ff}
+*{box-sizing:border-box} body{margin:0;background:radial-gradient(ellipse at 50% 0%,#102a43 0,#07111f 42%,#040810 100%);color:var(--white);font-family:system-ui,-apple-system,Segoe UI,sans-serif;min-height:100vh}
+main{max-width:760px;margin:auto;padding:22px 16px 40px}
+header{display:flex;align-items:center;justify-content:space-between;gap:12px}
+.brand{letter-spacing:.22em;color:var(--cyan);font-size:12px;font-weight:800}
+.status{font-size:11px;color:#8df6c2;border:1px solid #225c50;border-radius:30px;padding:6px 10px}
+h1{font-size:32px;letter-spacing:.08em;margin:7px 0 0}
+.sub{color:var(--muted);font-size:13px;margin-top:3px}
+.clock{text-align:center;margin:25px 0 18px;color:var(--cyan);font-size:13px;letter-spacing:.14em}
+.clock strong{display:block;color:var(--white);font-size:35px;letter-spacing:.05em;font-weight:600}
+.core-wrap{display:flex;justify-content:center;margin:16px 0 22px}
+.core{width:176px;height:176px;border-radius:50%;border:1px solid #2b7896;display:grid;place-items:center;position:relative;background:radial-gradient(circle,#16405c 0,#0b2035 42%,#07111f 70%);box-shadow:0 0 25px #1e9bc744,inset 0 0 24px #36cfff33}
+.core:before,.core:after{content:"";position:absolute;border:1px solid #38cfff66;border-radius:50%;inset:10px;animation:pulse 4s infinite}
+.core:after{inset:-8px;border-style:dashed;animation:spin 24s linear infinite}
+.core button{border:0;background:transparent;color:var(--cyan);font-size:13px;letter-spacing:.16em;font-weight:800;cursor:pointer;padding:22px}
+@keyframes pulse{50%{transform:scale(1.04);opacity:.4}}@keyframes spin{to{transform:rotate(360deg)}}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:11px}
+.card{background:linear-gradient(145deg,#0d1d2e,#091321);border:1px solid var(--line);border-radius:16px;padding:15px}
+.card h2{font-size:13px;color:var(--cyan);margin:0 0 10px;letter-spacing:.08em}
+.card p{font-size:13px;color:var(--muted);margin:0;line-height:1.5}
+.wide{grid-column:1/-1}
+.row{display:flex;gap:8px;flex-wrap:wrap}
+button,.link{background:#10283d;border:1px solid #24516d;color:var(--white);border-radius:12px;padding:11px 13px;font:inherit;font-size:13px;cursor:pointer;text-decoration:none}
+button:active,.link:active{transform:scale(.98)}
+.primary{background:linear-gradient(100deg,#126b91,#1551a0);border-color:#43c8ed}
+input{width:100%;min-width:0;background:#06101c;border:1px solid #23425b;border-radius:12px;padding:13px;color:var(--white);font:inherit;outline:none}
+.chatlog{min-height:70px;max-height:190px;overflow:auto;color:#d8ecf7;font-size:13px;line-height:1.55}
+.msg{padding:7px 0;border-bottom:1px solid #142b3d}.who{color:var(--cyan);font-weight:700}
+footer{text-align:center;color:#647f94;font-size:11px;margin-top:22px;line-height:1.6}
+@media(min-width:600px){.grid{grid-template-columns:repeat(3,minmax(0,1fr))}.wide{grid-column:span 3}}
+</style>
+</head>
+<body>
+<main>
+<header><div><div class="brand">PERSONAL AI SYSTEM</div><h1>RITIKA</h1><div class="sub">Your Hindi + English AI companion</div></div><div class="status">● SYSTEM READY</div></header>
+<div class="clock"><strong id="time">--:--</strong><span id="date">LOADING DATE</span></div>
+<div class="core-wrap"><div class="core"><button id="listen" aria-label="Start voice command">TAP TO<br> SPEAK</button></div></div>
+<section class="grid">
+<div class="card"><h2>VOICE SYSTEM</h2><p id="voiceState">Tap the centre circle and allow microphone access to try voice commands.</p></div>
+<div class="card"><h2>QUICK ACCESS</h2><div class="row"><a class="link" href="https://www.google.com" target="_blank" rel="noopener">Google</a><a class="link" href="https://www.youtube.com" target="_blank" rel="noopener">YouTube</a><a class="link" href="https://chatgpt.com" target="_blank" rel="noopener">ChatGPT</a></div></div>
+<div class="card wide"><h2>COMMAND CONSOLE</h2><div class="row"><input id="command" placeholder="Type a command… e.g. open YouTube" autocomplete="off"><button class="primary" id="send">SEND</button></div><p style="margin-top:9px">Try: “hello”, “what time is it”, “open Google”, “open YouTube”, “open ChatGPT”.</p></div>
+<div class="card wide"><h2>RITIKA RESPONSE</h2><div id="chatlog" class="chatlog"><div class="msg"><span class="who">RITIKA:</span> Hello! Main Ritika hoon. Type a command or tap the centre circle to speak.</div></div><div class="row"><button id="speakLast">🔊 Repeat response</button><button id="clear">Clear chat</button></div></div>
+<div class="card wide"><h2>DAILY TOOLS</h2><div class="row"><button data-action="time">🕒 Time</button><button data-action="date">📅 Date</button><button data-action="google">🔎 Search Google</button><button data-action="youtube">▶ YouTube</button></div></div>
+</section>
+<footer>RITIKA • VERSION 1.0<br>Voice recognition depends on your browser and internet connection. Microphone access is used only after you tap the voice button. This dashboard does not have unrestricted control of your phone.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+let lastReply="Hello! Main Ritika hoon. How can I help you?";
+function tick(){const d=new Date();$("time").textContent=d.toLocaleTimeString([],{hour:"2-digit",minute:"2-digit"});$("date").textContent=d.toLocaleDateString([],{weekday:"long",day:"numeric",month:"long",year:"numeric"}).toUpperCase()}
+tick();setInterval(tick,1000);
+function add(who,text){const el=document.createElement("div");el.className="msg";const b=document.createElement("span");b.className="who";b.textContent=who+": ";el.append(b,document.createTextNode(text));$("chatlog").append(el);$("chatlog").scrollTop=$("chatlog").scrollHeight}
+function say(text){lastReply=text;add("RITIKA",text);if("speechSynthesis"in window){speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(text);u.lang=/[\u0900-\u097F]/.test(text)?"hi-IN":"en-IN";speechSynthesis.speak(u)}}
+function run(raw){const q=raw.trim().toLowerCase();if(!q)return;add("YOU",raw);
+ if(/hello|hi|hey|नमस्ते|हेलो/.test(q)){say("Hello! Main Ritika hoon. Batao, main tumhari kya help kar sakti hoon?");return}
+ if(/time|समय|टाइम/.test(q)){say("Abhi time hai "+new Date().toLocaleTimeString([],{hour:"numeric",minute:"2-digit"}));return}
+ if(/date|तारीख|आज कौन/.test(q)){say("Aaj "+new Date().toLocaleDateString("hi-IN",{weekday:"long",day:"numeric",month:"long",year:"numeric"})+" hai.");return}
+ if(/open youtube|यूट्यूब/.test(q)){say("YouTube khol rahi hoon.");window.open("https://www.youtube.com","_blank");return}
+ if(/open google|google खोल|गूगल/.test(q)){say("Google khol rahi hoon.");window.open("https://www.google.com","_blank");return}
+ if(/open chatgpt|chatgpt खोल/.test(q)){say("ChatGPT khol rahi hoon.");window.open("https://chatgpt.com","_blank");return}
+ if(/search|खोज|ढूंढ/.test(q)){const term=raw.replace(/search|खोजो|ढूंढो/ig,"").trim();if(term){say("Google par search kar rahi hoon: "+term);window.open("https://www.google.com/search?q="+encodeURIComponent(term),"_blank");return}}
+ say("Mainne tumhara command suna: "+raw+". Is basic version mein main limited commands kar sakti hoon. General AI answers ke liye ChatGPT shortcut kholo.");
+}
+$("send").onclick=()=>{run($("command").value);$("command").value=""};
+$("command").addEventListener("keydown",e=>{if(e.key==="Enter")$("send").click()});
+$("speakLast").onclick=()=>{if("speechSynthesis"in window){const u=new SpeechSynthesisUtterance(lastReply);u.lang=/[\u0900-\u097F]/.test(lastReply)?"hi-IN":"en-IN";speechSynthesis.speak(u)}};
+$("clear").onclick=()=>$("chatlog").replaceChildren();
+document.querySelectorAll("[data-action]").forEach(b=>b.onclick=()=>{const a=b.dataset.action;if(a==="time")run("what time is it");if(a==="date")run("what is today's date");if(a==="google")window.open("https://www.google.com","_blank");if(a==="youtube")window.open("https://www.youtube.com","_blank")});
+const SR=window.SpeechRecognition||window.webkitSpeechRecognition;
+$("listen").onclick=()=>{if(!SR){$("voiceState").textContent="Voice recognition is not supported in this browser. Try Chrome on Android, or use the text command box.";say("Voice recognition is not available here. Please type your command.");return}
+ const r=new SR();r.lang="hi-IN";r.interimResults=false;r.maxAlternatives=1;$("voiceState").textContent="Listening…";r.onresult=e=>{const t=e.results[0][0].transcript;$("voiceState").textContent="Heard: "+t;run(t)};r.onerror=e=>{$("voiceState").textContent="Mic issue: "+e.error+". Check browser microphone permission.";};r.onend=()=>{if($("voiceState").textContent==="Listening…")$("voiceState").textContent="Ready. Tap again to speak."};try{r.start()}catch(e){$("voiceState").textContent="Could not start microphone. Try again."}
+};
+</script>
+</body></html>
